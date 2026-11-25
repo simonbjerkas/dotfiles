@@ -1,9 +1,2 @@
-typeset -U path PATH
-
-path=(
-  "$HOME/.local/bin"
-  "$XDG_DATA_HOME/cargo/bin"
-  $path
-)
-
-export PATH
+# macOS's system login profile can put system binaries ahead of user tools.
+_dotfiles_set_path

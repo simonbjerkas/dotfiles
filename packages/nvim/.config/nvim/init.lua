@@ -6,6 +6,9 @@ vim.g.have_nerd_font = true
 require 'options'
 require 'keymaps'
 require 'autocmds'
+if vim.g.vscode then
+  require 'vscode_keymaps'
+end
 
 -- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
@@ -19,6 +22,9 @@ end ---@diagnostic disable-next-line: undefined-field
 vim.opt.rtp:prepend(lazypath)
 
 require('lazy').setup({ { import = 'plugins' } }, {
+  lockfile = vim.fn.stdpath 'config' .. '/lazy-pins.json',
+  -- Inside VS Code only plugins that opt in with `cond = true` load
+  defaults = { cond = not vim.g.vscode },
   ui = {
     icons = vim.g.have_nerd_font and {} or {
       cmd = '⌘',
@@ -38,6 +44,8 @@ require('lazy').setup({ { import = 'plugins' } }, {
   },
 })
 
-vim.cmd.colorscheme 'syntax'
+if not vim.g.vscode then
+  vim.cmd.colorscheme 'syntax'
+end
 
 -- vim: ts=2 sts=2 sw=2 et

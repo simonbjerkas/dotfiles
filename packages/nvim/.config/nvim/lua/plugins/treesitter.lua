@@ -6,7 +6,21 @@ return {
   build = ':TSUpdate',
   branch = 'main',
   config = function()
-    local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
+    vim.api.nvim_create_autocmd('User', {
+      pattern = 'TSUpdate',
+      callback = function()
+        require('nvim-treesitter.parsers').bicep_params = {
+          install_info = {
+            url = 'https://github.com/oWretch/tree-sitter-bicep-params',
+            revision = 'eac5f4c0b8272ed953017b76800358cb66054997',
+            queries = 'queries',
+          },
+        }
+      end,
+    })
+    vim.treesitter.language.register('bicep_params', 'bicep-params')
+
+    local parsers = { 'bash', 'bicep', 'bicep_params', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
     require('nvim-treesitter').install(parsers)
 
     vim.api.nvim_create_autocmd('FileType', {

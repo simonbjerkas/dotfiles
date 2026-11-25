@@ -1,7 +1,13 @@
 export HOMEBREW_INSTALL_CLEANUP=1
-export GPG_TTY="$(tty)"
+if [[ -t 0 ]]; then
+  export GPG_TTY="$(tty)"
+fi
 
-command -v fnm >/dev/null 2>&1 && eval "$(fnm env --use-on-cd --shell zsh)"
+# Node.js via fnm on all full installations.
+# pnpm comes from Node's corepack, pinned per project via "packageManager".
+if command -v fnm >/dev/null 2>&1; then
+  eval "$(fnm env --use-on-cd --shell zsh)"
+fi
 
 # zoxide
 export _ZO_ECHO=1
@@ -17,7 +23,7 @@ $HOME:$HOME/Downloads:/tmp/**:$HOME/.cache/**:\
 **/.git/**:$HOME/Library/**"
 command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
 
-if [[ "$OS" == "macos" ]] && command -v brew >/dev/null 2>&1; then
+if command -v brew >/dev/null 2>&1; then
   BREW_PREFIX="$(brew --prefix)"
 
   [[ -f "$BREW_PREFIX/opt/fzf/shell/completion.zsh" ]] &&

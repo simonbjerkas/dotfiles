@@ -4,4 +4,5 @@
 .zcompdump
 .zcompcache
 .zsh_history
-lazy-lock.json
+/packages/nvim/.config/nvim/lazy-lock.json
+/packages/tmux/.config/tmux/plugins/

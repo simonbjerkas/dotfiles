@@ -1,11 +1,26 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-# directory where this script lives
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+script="${BASH_SOURCE[0]}"
+while [[ -L "$script" ]]; do
+  target="$(readlink "$script")"
+  if [[ "$target" == /* ]]; then
+    script="$target"
+  else
+    script="$(dirname "$script")/$target"
+  fi
+done
 
-cd "$SCRIPT_DIR"
+DOTFILES="$(git -C "$(dirname "$script")" rev-parse --show-toplevel)"
+# shellcheck source=install/common.sh
+source "$DOTFILES/install/common.sh"
 
-git pull
+parse_install_args "$@"
+detect_platform
+if [[ -z "$REQUESTED_PROFILE" ]]; then
+  read_profile
+fi
+select_profile
 
-./install.sh
+run_step "Updating the dotfiles checkout" git -C "$DOTFILES" pull --ff-only
+exec "$DOTFILES/install.sh" "--$PROFILE"

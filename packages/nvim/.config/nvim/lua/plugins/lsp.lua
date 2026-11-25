@@ -4,7 +4,6 @@ return {
   'neovim/nvim-lspconfig',
   dependencies = {
     'mason-org/mason.nvim',
-    'mason-org/mason-lspconfig.nvim',
     { 'j-hui/fidget.nvim', opts = {} },
   },
   config = function()
@@ -49,7 +48,7 @@ return {
 
         local disable_formatting_for = {
           lua_ls = true,
-          tsgo = true,
+          tsc = true,
           html = true,
           cssls = true,
           tailwindcss = true,
@@ -151,7 +150,7 @@ return {
       settings = { Lua = {} },
     })
 
-    vim.lsp.config('tsgo', {
+    vim.lsp.config('tsc', {
       filetypes = {
         'javascript',
         'javascriptreact',
@@ -184,15 +183,5 @@ return {
     vim.lsp.config('tombi', {
       filetypes = { 'toml' },
     })
-
-    -- Any server installed via :MasonInstall is enabled automatically.
-    -- vim.lsp.config() calls above are applied before this runs.
-    require('mason-lspconfig').setup {
-      handlers = {
-        function(server_name)
-          vim.lsp.enable(server_name)
-        end,
-      },
-    }
   end,
 }

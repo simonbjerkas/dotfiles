@@ -8,7 +8,7 @@ vim.api.nvim_create_autocmd('VimLeave', {
 vim.api.nvim_create_autocmd('VimEnter', {
   once = true,
   callback = function()
-    if vim.fn.argc() == 0 then
+    if vim.fn.argc() == 0 and not vim.g.vscode then
       vim.schedule(function()
         require('oil').open()
       end)

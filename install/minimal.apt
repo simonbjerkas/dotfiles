@@ -1,10 +1,10 @@
 bat
 ca-certificates
 curl
-eza
 fd-find
 git
-bob
+less
 ripgrep
 stow
+vim-tiny
 zsh

@@ -1,0 +1,11 @@
+build-essential
+ca-certificates
+curl
+file
+git
+less
+openssh-client
+procps
+tar
+unzip
+zsh
