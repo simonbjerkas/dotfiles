@@ -6,7 +6,7 @@ fi
 # Node.js via fnm on all full installations.
 # pnpm comes from Node's corepack, pinned per project via "packageManager".
 if command -v fnm >/dev/null 2>&1; then
-  eval "$(fnm env --use-on-cd --shell zsh)"
+  eval "$(fnm env --use-on-cd --shell zsh 2>/dev/null)"
 fi
 
 # zoxide
